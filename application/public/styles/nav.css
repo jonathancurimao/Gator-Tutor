@@ -1,0 +1,82 @@
+/* -----------------------------------
+   NAVBAR (Shared across all pages)
+----------------------------------- */
+.navbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background-color: #0047ba;
+  padding: 0.8rem 2rem;
+  color: white;
+  gap: 1rem;
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 1.4rem;
+  justify-self: start;
+}
+
+.nav-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: center;
+}
+
+.navbar ul {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  justify-self: end;
+}
+
+.nav-search select,
+.nav-search input {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: none;
+}
+
+/* --- UPDATED NAV BUTTONS --- */
+.nav-links {
+  align-items: center;
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  background-color: #0047ba;
+  transition: background 0.25s ease, opacity 0.25s ease
+}
+
+
+.nav-links a:hover {
+  background-color: #003b9a;
+  opacity: 0.9;
+}
+
+.nav-links a.active {
+  background-color: #003b9a;
+}
+
+/* -----------------------------------
+   DISCLAIMER BANNER (Class project notice)
+----------------------------------- */
+.disclaimer-banner {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #333;
+  background: #ffeb3b;
+  margin: 0;
+  padding: 0.35rem 0;
+  font-weight: 500;
+}
+}

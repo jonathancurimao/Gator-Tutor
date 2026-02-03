@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register - Gator Tutor</title>
+  <link rel="stylesheet" href="../styles/styles-home.css" />
+  <link rel="stylesheet" href="../styles/nav.css" />
+  <link rel="stylesheet" href="../styles/login-register.css" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Gator Tutor</div>
+
+      <div class="nav-search">
+        <select id="category" name="category">
+          <option value="">All Subjects</option>
+          <option value="math">Mathematics</option>
+          <option value="science">Science</option>
+          <option value="cs">Computer Science</option>
+        </select>
+
+        <input type="text" id="searchText" name="searchText" placeholder="Search tutors..." />
+        <button type="submit" class="btn">Search</button>
+      </div>
+
+      <ul>
+        <a class="nav-links" href="vphomepage.html">Home</a>
+        <a class="nav-links" href="#">Tutors</a>
+        <a class="nav-links" href="login.html">Logout</a>
+      </ul>
+    </nav>
+
+    <p style="
+      text-align:center;
+      font-size:0.75rem;
+      color:#333;
+      background:#ffeb3b;
+      margin:0;
+      padding:0.35rem 0;
+      font-weight:500;
+    ">
+      This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+    </p>
+
+  </header>
+
+  <main>
+    <div class="login-popup">
+      <h2>SAN FRANCISCO<br>STATE UNIVERSITY</h2>
+      <p class="signin-text">Create your Gator Tutor account</p>
+
+      <form class="login-form" onsubmit="return validateSFSUEmail()">
+
+        <label for="firstName" class="sr-only">First Name</label>
+        <input 
+          type="text" 
+          id="firstName"
+          name="firstName"
+          placeholder="First Name"
+          required 
+        />
+
+        <label for="lastName" class="sr-only">Last Name</label>
+        <input 
+          type="text"
+          id="lastName"
+          name="lastName"
+          placeholder="Last Name"
+          required
+        />
+
+        <label for="email" class="sr-only">SFSU Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="SFSU Login, e.g. 912345678@sfsu.edu"
+          required
+        />
+
+        <label for="password" class="sr-only">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Create a password"
+          required
+        />
+
+        <label for="confirm" class="sr-only">Confirm Password</label>
+        <input
+          type="password"
+          id="confirm"
+          name="confirm"
+          placeholder="Confirm your password"
+          required
+        />
+
+        <button type="submit" class="btn next-btn">Register</button>
+        <p style="font-size: 0.9rem;">Already have an account? <a href="login.html">Sign in</a>.</p>
+
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 San Francisco State University - Team 7</p>
+  </footer>
+
+  <script>
+    // Validate SFSU Email Format + Password Match
+    function validateSFSUEmail() {
+      const email = document.getElementById('email').value.trim();
+      const first = document.getElementById('firstName').value.trim();
+      const last = document.getElementById('lastName').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+
+      const sfsuPattern = /^[0-9]+@sfsu\.edu$/;
+
+      if (first.length < 1 || last.length < 1) {
+        alert("Please enter your first and last name.");
+        return false;
+      }
+
+      if (!sfsuPattern.test(email)) {
+        alert("Please register using a valid SFSU email address (e.g. 912345678@sfsu.edu).");
+        return false;
+      }
+
+      if (password !== confirm) {
+        alert("Passwords do not match. Please try again.");
+        return false;
+      }
+
+      alert("Registration successful (demo only).");
+      return true;
+    }
+  </script>
+
+</body>
+</html>

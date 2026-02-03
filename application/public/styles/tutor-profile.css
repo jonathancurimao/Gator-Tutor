@@ -1,0 +1,746 @@
+/* -----------------------------------
+   STUDENT BOOKING PAGE STYLES
+----------------------------------- */
+
+.booking-page-main {
+    padding: 2rem 0;
+    min-height: auto;
+}
+
+.booking-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 3rem;
+    padding: 0 2rem;
+    align-items: flex-start;
+}
+
+.tutor-profile-details {
+    flex: 1.2;
+    min-width: 400px;
+}
+
+.booking-tools {
+    flex: 0.9;
+    min-width: 300px;
+    position: sticky;
+    top: 2rem;
+}
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #e3ecff;
+}
+
+.profile-image-placeholder {
+    width: 140px;
+    height: 140px;
+    min-width: 140px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    border: 3px solid #d0d0d0;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.profile-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tutor-name-lg {
+    font-size: 2.2rem;
+    color: #0047ba;
+    margin: 0;
+    font-weight: 700;
+}
+
+.tutor-rating-lg {
+    font-size: 1.2rem;
+    color: #333;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.star-icon {
+    color: #ffc107;
+    font-size: 1.3rem;
+}
+
+.tutor-intro-lg {
+    font-size: 1.3rem;
+    color: #0047ba;
+    font-weight: 600;
+    margin: 0.3rem 0;
+}
+
+/* Profile Sections (Experience, Subjects, Rate) */
+.profile-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0047ba;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e3ecff;
+}
+
+.profile-section p {
+    color: #555;
+    line-height: 1.6;
+    margin: 0.5rem 0;
+}
+
+.profile-section strong {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Subjects List */
+.subjects-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+}
+
+.subjects-section li {
+    padding: 0.7rem 0.5rem;
+    color: #555;
+    border-bottom: 1px solid #f0f0f0;
+    line-height: 1.6;
+    transition: background 0.2s;
+}
+
+.subjects-section li:hover {
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.subjects-section li:last-child {
+    border-bottom: none;
+}
+
+.subjects-section li::before {
+    content: "✓ ";
+    color: #0047ba;
+    font-weight: bold;
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.location-options {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.location-btn {
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.location-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.location-btn.online-btn {
+    background-color: #e3ecff; /* Light blue */
+    color: #0047ba;
+}
+
+.location-btn.inperson-btn {
+    background-color: #0047ba; /* Dark blue when active */
+    color: white;
+}
+
+.location-btn.online-btn.active,
+.location-btn.inperson-btn.active {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 71, 186, 0.3);
+}
+
+.editable-field, .editable-input {
+    color: #666;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.rates-display {
+    display: flex;
+    gap: 2rem;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.hourly-rate-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #333;
+    margin: 0.5rem 0;
+}
+
+.group-rate-value {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #0047ba;
+    margin: 0.5rem 0;
+}
+
+/* -----------------------------------
+   TUTOR PROFILE SETUP PAGE STYLES 
+----------------------------------- */
+
+/* --- Main Layout --- */
+
+.profile-setup-main {
+    padding: 2rem 0;
+    background: #f5f7fa;
+    min-height: auto;
+}
+
+.profile-setup-container {
+    max-width: 1200px; 
+    margin: 0 auto;
+    display: flex; 
+    gap: 3rem;
+    padding: 0 2rem;
+    align-items: flex-start;
+}
+
+/* Success/Error Notifications */
+.success-notification,
+.error-notification {
+    position: fixed;
+    top: 100px;
+    right: 2rem;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    z-index: 1000;
+    animation: slideIn 0.3s ease-out;
+    max-width: 400px;
+}
+
+.success-notification {
+    border-left: 4px solid #4CAF50;
+}
+
+.error-notification {
+    border-left: 4px solid #f44336;
+}
+
+.success-icon,
+.error-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+}
+
+.success-icon {
+    background: #4CAF50;
+    color: white;
+}
+
+.error-icon {
+    background: #f44336;
+    color: white;
+}
+
+.success-message,
+.error-message {
+    color: #333;
+    font-weight: 500;
+    flex: 1;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOut {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(400px);
+        opacity: 0;
+    }
+}
+
+.tutor-form-left { 
+    flex: 1.3; 
+    min-width: 500px;
+}
+
+.tutor-form-right { 
+    flex: 0.9;
+    min-width: 300px;
+    position: sticky;
+    top: 2rem;
+    align-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.tutor-form-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.profile-setup-form {
+    display: flex;
+    gap: 3rem;
+    width: 100%;
+}
+
+.tutor-section-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #0047ba; 
+    margin-bottom: 0.5rem;
+}
+
+.profile-title-lg {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+/* ---  PROFILE HEADER FIXES --- */
+
+.tutor-profile-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.profile-image-placeholder {
+    width: 140px;
+    height: 140px;
+    min-width: 140px;
+    background-color: #e0e0e0;
+    border-radius: 12px;
+    border: 2px solid #d0d0d0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.profile-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.profile-image-placeholder input[type="file"] {
+    width: 80%;
+    margin-top: 10px; 
+}
+
+.profile-meta {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+/* Specific styling for the short intro textarea */
+.profile-meta .textarea-small {
+  width: 100%;
+  resize: vertical;
+  height: 40px; 
+  padding: 0.5rem;
+  margin-top: 0.5rem;
+  box-sizing: border-box;
+}
+
+/* ---  INPUT FIELD CONSISTENCY --- */
+
+.tutor-form-section label {
+    display: block;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.tutor-form-left input[type="text"],
+.tutor-form-left input[type="number"],
+.tutor-form-left select,
+.tutor-form-left textarea {
+  width: 100%; 
+  padding: 0.75rem;
+  margin-top: 0.3rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.tutor-form-left input[type="text"]:focus,
+.tutor-form-left input[type="number"]:focus,
+.tutor-form-left select:focus,
+.tutor-form-left textarea:focus {
+    outline: none;
+    border-color: #0047ba;
+    box-shadow: 0 0 0 3px rgba(0, 71, 186, 0.1);
+}
+
+.tutor-form-section input[type="checkbox"] {
+    margin-right: 0.5rem;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.tutor-form-section label[for],
+.tutor-form-section label:has(input[type="checkbox"]) {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    margin-bottom: 0.75rem;
+    cursor: pointer;
+}
+
+.tutor-form-left textarea.textarea-large {
+    height: 100px; 
+}
+
+/* Fix for the profile header inputs */
+.tutor-profile-header .input-large {
+  font-size: 1.5rem;
+  font-weight: bold;
+  border: none;
+  border-bottom: 2px solid #0047ba;
+  padding: 0 0 0.5rem 0;
+  margin-bottom: 0.8rem;
+}
+
+/* ---  WEEKLY AVAILABILITY FIXES --- */
+
+.weekly-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.day-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.3rem 0;
+}
+
+.day-row label {
+  flex-basis: 35%; 
+}
+
+.time-range {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-basis: 60%; 
+  justify-content: flex-end;
+}
+
+.time-range input[type="time"] {
+  padding: 0.4rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  width: 75px; 
+}
+
+/* --- REVIEWS & SAVE PROFILE--- */
+
+.reviews-section .add-review-btn {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  float: right;
+  background-color: #0047ba;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.reviews-section .review-list {
+    clear: both; 
+    padding-top: 1rem;
+}
+
+
+.booking-action-bar-tutor .book-now-btn {
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #0047ba;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.save-profile-wrapper {
+  width: 100%;
+  margin-top: auto;
+}
+
+.save-profile-wrapper .book-now-btn {
+  background-color: #0047ba;
+  color: white;
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 71, 186, 0.2);
+}
+
+.save-profile-wrapper .book-now-btn:hover {
+  background-color: #003b9a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 71, 186, 0.3);
+}
+
+.save-profile-wrapper .book-now-btn:active {
+  transform: translateY(0);
+}
+
+/* Subjects checkbox list styling */
+.tutor-form-section div[style*="max-height"] {
+    background: #f8f9fa;
+    border: 1px solid #e0e0e0 !important;
+    border-radius: 8px !important;
+    padding: 1rem !important;
+}
+
+.tutor-form-section div[style*="max-height"] label {
+    padding: 0.5rem;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.tutor-form-section div[style*="max-height"] label:hover {
+    background: white;
+}
+
+/* Form description text */
+.form-description {
+    color: #666;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+}
+
+/* Responsive for profile setup */
+@media (max-width: 968px) {
+    .profile-setup-container {
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .tutor-form-right {
+        position: static;
+        width: 100%;
+    }
+
+    .tutor-profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .success-notification,
+    .error-notification {
+        right: 1rem;
+        left: 1rem;
+        max-width: none;
+    }
+}
+
+/* --- BOOKING TOOLS (Right Side) --- */
+
+.tools-section {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.availability-section {
+    background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+    border: 2px solid #dce6f8;
+}
+
+.reviews-section {
+    background: #ffffff;
+}
+
+.section-title-lg {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0047ba;
+    margin: 0 0 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tools-section p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.tools-section .btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tools-section .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.tools-section .btn[style*="background:#0047ba"] {
+    background-color: #0047ba !important;
+    color: white !important;
+}
+
+.tools-section .btn[style*="background:#28a745"] {
+    background-color: #28a745 !important;
+    color: white !important;
+}
+
+/* Review Section */
+.review-placeholder {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 3px solid #0047ba;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.review-placeholder p {
+    margin: 0.3rem 0;
+}
+
+.review-placeholder strong {
+    color: #0047ba;
+    font-size: 1rem;
+}
+
+.review-lines hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0.8rem 0;
+    width: 100%;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .booking-container {
+        flex-direction: column;
+        gap: 2rem;
+        padding: 0 1rem;
+    }
+
+    .booking-tools {
+        position: static;
+        width: 100%;
+    }
+
+    .profile-header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1.5rem;
+    }
+
+    .profile-image-placeholder {
+        width: 120px;
+        height: 120px;
+        min-width: 120px;
+    }
+
+    .tutor-name-lg {
+        font-size: 1.8rem;
+    }
+
+    .tools-section {
+        margin-bottom: 1.5rem;
+    }
+}

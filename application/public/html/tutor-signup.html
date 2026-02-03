@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gator Tutor</title>
+  <link rel="stylesheet" href="../styles/styles-home.css" />
+  <link rel="stylesheet" href="../styles/nav.css" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Gator Tutor</div>
+
+      <div class="nav-search">
+        <select id="category" name="category">
+          <option value="">All Subjects</option>
+          <option value="math">Mathematics</option>
+          <option value="science">Science</option>
+          <option value="cs">Computer Science</option>
+        </select>
+
+        <input type="text" id="searchText" name="searchText" placeholder="Search tutors..." />
+        <button type="submit" class="btn">Search</button>
+      </div>
+
+      <ul>
+        <a class="nav-links" href="vphomepage.html">Home</a>
+        <a class="nav-links" href="student-searching-tutor.html">Tutors</a>
+        <a class="nav-links" href="login.html">Logout</a>
+      </ul>
+    </nav>
+
+    <p style="
+      text-align:center;
+      font-size:0.75rem;
+      color:#333;
+      background:#ffeb3b;
+      margin:0;
+      padding:0.35rem 0;
+      font-weight:500;
+    ">
+      This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+    </p>
+
+  </header>
+
+  <main>
+    <div class="login-popup">
+      <h2>BECOME A TUTOR</h2>
+      <p class="signin-text">Apply to join the Gator Tutor team</p>
+
+      <form class="login-form">
+
+        <input type="text" name="firstname" placeholder="First Name" required />
+        <input type="text" name="lastname" placeholder="Last Name" required />
+        <input type="email" name="email" placeholder="SFSU Email (e.g. 912345678@sfsu.edu)" required />
+        <input type="text" name="subject" placeholder="Primary Subject (e.g. Calculus, Chemistry)" required />
+        <input type="text" name="experience" placeholder="Tutoring Experience (optional)" />
+
+        <button type="submit" class="btn next-btn">Submit Application</button>
+
+        <!-- Tutor Info Button -->
+        <a 
+          href="tutor-info.html"
+          class="btn"
+          style="
+            margin-top:0.8rem; 
+            background-color:#e3ecff; 
+            color:#0047ba; 
+            padding:0.6rem; 
+            text-align:center; 
+            border-radius:4px;
+          "
+        >
+          Tutor Info
+        </a>
+
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 San Francisco State University - Team 7</p>
+  </footer>
+
+</body>
+</html>

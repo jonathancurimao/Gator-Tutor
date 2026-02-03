@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gator Tutor</title>
+    <link rel="stylesheet" href="../styles/styles-home.css" />
+    <link rel="stylesheet" href="../styles/nav.css" />
+  </head>
+  <body></body>
+</html>
+<header>
+  <nav class="navbar">
+    <div class="logo">Gator Tutor</div>
+
+    <div class="nav-search">
+      <select id="category" name="category">
+        <option value="">All Subjects</option>
+        <option value="math">Mathematics</option>
+        <option value="science">Science</option>
+        <option value="cs">Computer Science</option>
+      </select>
+
+      <input
+        type="text"
+        id="searchText"
+        name="searchText"
+        placeholder="Intro to Java Programming"
+      />
+      <button type="submit" class="btn">Search</button>
+    </div>
+
+    <nav>
+      <ul>
+        <a class="nav-links" href="vphomepage.html">Home</a>
+        <a class="nav-links" href="student-searching-tutor.html">Tutors</a>
+        <a class="nav-links" href="login.html">Logout</a>
+      </ul>
+    </nav>
+  </nav>
+  <p style="
+  text-align:center;
+  font-size:0.75rem;
+  color:#333;
+  background:#ffeb3b;
+  margin:0;
+  padding:0.35rem 0;
+  font-weight:500;
+">
+  This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+</p>
+</header>
+
+<main class="search-page-main">
+  <div class="search-content">
+    <p class="match-count">Over 200+ Matches</p>
+
+    <div class="filters-bar">
+      <button class="filter-btn">availability</button>
+      <button class="filter-btn">price range</button>
+
+      <div class="rating-filter-box">
+        <p class="filter-label">rating</p>
+        <div class="stars">
+          <span class="star-active">★</span>
+          <span class="star-active">★</span>
+          <span class="star-active">★</span>
+          <span class="star-active">★</span>
+          <span class="star-inactive">★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-grid">
+      <div class="tutor-card">
+        <div class="tutor-image-placeholder">
+          <span class="heart-icon">🤍</span>
+        </div>
+        <div class="tutor-info">
+          <p class="tutor-name">Sofia M.</p>
+          <p class="tutor-rating">4.5 <span class="star-icon">★</span></p>
+        </div>
+        <p class="tutor-intro">Short introduction......</p>
+      </div>
+
+      <div class="tutor-card">
+        <div class="tutor-image-placeholder">
+          <span class="heart-icon">🤍</span>
+        </div>
+        <div class="tutor-info">
+          <p class="tutor-name">Jordan P.</p>
+          <p class="tutor-rating">5.0 <span class="star-icon">★</span></p>
+        </div>
+        <p class="tutor-intro">Short introduction......</p>
+      </div>
+
+      <div class="tutor-card">
+        <div class="tutor-image-placeholder">
+          <span class="heart-icon">🤍</span>
+        </div>
+        <div class="tutor-info">
+          <p class="tutor-name">Alex E.</p>
+          <p class="tutor-rating">4.0 <span class="star-icon">★</span></p>
+        </div>
+        <p class="tutor-intro">Short introduction......</p>
+      </div>
+
+      <div class="tutor-card">
+        <div class="tutor-image-placeholder">
+          <span class="heart-icon">🤍</span>
+        </div>
+        <div class="tutor-info">
+          <p class="tutor-name">Erika L.</p>
+          <p class="tutor-rating">5.0 <span class="star-icon">★</span></p>
+        </div>
+        <p class="tutor-intro">Short introduction......</p>
+      </div>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>© 2025 San Francisco State University - Team 7</p>
+</footer>

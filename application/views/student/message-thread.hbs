@@ -1,0 +1,37 @@
+{{!-- views/student/message-thread.hbs --}}
+{{!-- Student message thread - Chat with a specific user --}}
+{{!-- Uses student.hbs layout --}}
+
+<main>
+    <div class="availability-container">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem;">
+            <h1 class="section-title" style="margin:0;">Chat with {{partnerName}}</h1>
+            <a href="/messages" class="back-btn" style="margin:0;">Back to Inbox</a>
+        </div>
+
+        <div class="message-thread" style="background:white; border-radius:12px; padding:1.5rem; min-height:300px; max-height:500px; overflow-y:auto; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            {{#each messages}}
+            <div class="message-bubble {{#if_eq this.senderID ../currentUserId}}sent{{else}}received{{/if_eq}}" 
+                 style="max-width:70%; padding:0.8rem 1rem; border-radius:12px; margin-bottom:0.8rem; 
+                        {{#if_eq this.senderID ../currentUserId}}margin-left:auto; background:#0047ba; color:white;{{else}}background:#f0f0f0; color:#333;{{/if_eq}}">
+                <p style="margin:0;">{{this.content}}</p>
+                <span style="font-size:0.75rem; opacity:0.7; display:block; margin-top:0.3rem;">{{this.displayTime}}</span>
+            </div>
+            {{/each}}
+
+            {{#unless messages.length}}
+            <p style="color:#999; text-align:center; margin-top:2rem;">No messages yet. Start the conversation!</p>
+            {{/unless}}
+        </div>
+
+        <!-- Send Message Form -->
+        <form action="/messages/send" method="POST" style="margin-top:1.5rem; display:flex; gap:0.8rem;">
+            <input type="hidden" name="receiverID" value="{{partnerId}}" />
+            <input type="text" name="content" placeholder="Type your message..." required 
+                   style="flex:1; padding:0.8rem 1rem; border:1px solid #ddd; border-radius:8px; font-size:1rem;" />
+            <button type="submit" class="btn" style="background:#0047ba; color:white; padding:0.8rem 1.5rem; border:none; border-radius:8px; cursor:pointer;">
+                Send
+            </button>
+        </form>
+    </div>
+</main>

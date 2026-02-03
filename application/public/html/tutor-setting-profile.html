@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gator Tutor – Profile Setup</title>
+    <link rel="stylesheet" href="../styles/styles-home.css" />
+    <link rel="stylesheet" href="../styles/nav.css" />
+  </head>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">Gator Tutor</div>
+
+      <nav>
+        <ul>
+          <a class="nav-links" href="tutor-dashboard.html">Home</a>
+          <a class="nav-links" href="login.html">Logout</a>
+        </ul>
+      </nav>
+    </nav>
+    <p style="
+    text-align:center;
+    font-size:0.75rem;
+    color:#333;
+    background:#ffeb3b;
+    margin:0;
+    padding:0.35rem 0;
+    font-weight:500;
+  ">
+    This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+  </p>
+</header>
+
+  <main class="profile-setup-main">
+    <div class="profile-setup-container">
+      <section class="tutor-form-left">
+        <div class="tutor-profile-header">
+          <div class="profile-image-placeholder">
+            <input type="file" accept="image/*" />
+          </div>
+
+          <div class="profile-meta">
+            <input
+              type="text"
+              class="input-large"
+              placeholder="Your Name (e.g., Jordan K.)"
+            />
+
+            <input
+              type="number"
+              step="0.1"
+              min="0"
+              max="5"
+              class="input-small"
+              placeholder="Rating (optional)"
+            />
+
+            <textarea
+              class="textarea-small"
+              placeholder="Short introduction (1–2 sentences)..."
+            ></textarea>
+          </div>
+        </div>
+
+        <div class="tutor-form-section">
+          <h2 class="tutor-section-title">Basic Information</h2>
+
+          <label>Major</label>
+          <input type="text" placeholder="Your major..." />
+
+          <label>Year</label>
+          <select>
+            <option>Freshman</option>
+            <option>Sophomore</option>
+            <option>Junior</option>
+            <option>Senior</option>
+            <option>Graduate Student</option>
+          </select>
+
+          <label>Languages</label>
+          <input type="text" placeholder="English, Spanish, etc." />
+        </div>
+
+        <div class="tutor-form-section location-section">
+          <h2 class="tutor-section-title">Lesson Location</h2>
+
+          <label><input type="checkbox" /> Online</label>
+          <label><input type="checkbox" /> In Person</label>
+        </div>
+
+        <div class="tutor-form-section">
+          <h2 class="tutor-section-title">Experience</h2>
+          <textarea
+            class="textarea-large"
+            placeholder="Describe your tutoring experience..."
+          ></textarea>
+        </div>
+
+        <div class="tutor-form-section">
+          <h2 class="tutor-section-title">Subjects</h2>
+
+          <label><input type="checkbox" /> Algorithms</label>
+          <label><input type="checkbox" /> Data Structures</label>
+          <label><input type="checkbox" /> C++ Programming</label>
+          <label><input type="checkbox" /> Java Programming</label>
+          <label><input type="checkbox" /> Python</label>
+          <label><input type="checkbox" /> Exam Prep</label>
+          <label><input type="checkbox" /> Other (specify below)</label>
+          <input type="text" placeholder="Other subject..." />
+        </div>
+
+        <div class="tutor-form-section rate-group">
+          <h2 class="tutor-section-title">Rates</h2>
+
+          <label>Hourly Rate ($)</label>
+          <input type="number" min="0" placeholder="20" />
+
+          <label>Group Rate ($)</label>
+          <input type="number" min="0" placeholder="30" />
+        </div>
+
+        <div class="tutor-form-section bio-section">
+          <h2 class="tutor-section-title">About Me</h2>
+          <textarea
+            class="textarea-large"
+            placeholder="Write a detailed description about yourself..."
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="tutor-form-right">
+        <div class="tools-section availability-section">
+          <h2 class="profile-title-lg">WEEKLY AVAILABILITY</h2>
+
+          <p class="form-description">
+            Choose the days and time ranges you tutor.
+          </p>
+
+          <form class="weekly-form">
+            <div class="day-row">
+              <label><input type="checkbox" /> Monday</label>
+              <div class="time-range">
+                <input type="time" /> to <input type="time" />
+              </div>
+            </div>
+
+            <div class="day-row">
+              <label><input type="checkbox" /> Tuesday</label>
+              <div class="time-range">
+                <input type="time" /> to <input type="time" />
+              </div>
+            </div>
+
+            <div class="day-row">
+              <label><input type="checkbox" /> Wednesday</label>
+              <div class="time-range">
+                <input type="time" /> to <input type="time" />
+              </div>
+            </div>
+
+            <div class="day-row">
+              <label><input type="checkbox" /> Thursday</label>
+              <div class="time-range">
+                <input type="time" /> to <input type="time" />
+              </div>
+            </div>
+
+            <div class="day-row">
+              <label><input type="checkbox" /> Friday</label>
+              <div class="time-range">
+                <input type="time" /> to <input type="time" />
+              </div>
+            </div>
+
+            <div class="day-row">
+              <label><input type="checkbox" /> Saturday</label>
+              <div class="time-range">
+                <input type="time" /> to <input type="time" />
+              </div>
+            </div>
+
+            <div class="day-row">
+              <label><input type="checkbox" /> Sunday</label>
+              <div class="time-range">
+                <input type="time" /> to <input type="time" />
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="tools-section reviews-section">
+          <h2 class="profile-title-lg">REVIEWS</h2>
+
+          <textarea
+            class="textarea-small"
+            placeholder="Add a review for display..."
+          ></textarea>
+          <button class="btn add-review-btn">Add Review</button>
+
+          <div style="clear: both"></div>
+
+          <div class="review-list">
+            <p>★★★★★ — Example review</p>
+            <p>★★★★☆ — Example review</p>
+          </div>
+        </div>
+        <div class="save-profile-wrapper">
+          <button class="btn book-now-btn">Save Profile</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 San Francisco State University - Team 7</p>
+  </footer>
+</html>
+

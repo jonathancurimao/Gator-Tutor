@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{title}} - Gator Tutor</title>
+
+    <!-- Shared Stylesheets -->
+    <link rel="stylesheet" href="/styles/styles-home.css" />
+    <link rel="stylesheet" href="/styles/nav.css" />
+    
+    <!-- Page-specific Stylesheets -->
+    {{#if useDashboardStyles}}
+    <link rel="stylesheet" href="/styles/dashboard.css" />
+    {{/if}}
+    {{#if useTutorProfileStyles}}
+    <link rel="stylesheet" href="/styles/tutor-profile.css" />
+    {{/if}}
+
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WCJDVL4RC6"></script>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-WCJDVL4RC6');
+    </script>
+</head>
+<body>
+
+    <header>
+        {{> nav-tutor}}
+    </header>
+
+    {{{body}}}
+
+    {{> footer}}
+
+</body>
+</html>

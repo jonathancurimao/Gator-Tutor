@@ -1,0 +1,117 @@
+/* -----------------------------------
+ DASHBOARD STYLES (Student/Tutor)
+----------------------------------- */
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 3rem;
+  text-align: center;
+}
+
+.welcome {
+  color: #0047ba;
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 2rem;
+}
+.title {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.session-card {
+  background-color: #edf1f5;
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+  padding: 1.5rem 2rem;
+  width: 280px;
+  transition: transform 0.2s ease;
+}
+
+.session-card:hover {
+  transform: translateY(-3px);
+}
+
+.session-card h2 {
+  font-size: 1.2rem;
+  margin-bottom: 1rem;
+  color: #000;
+}
+
+.session-card p {
+  color: #333;
+  margin: 0.4rem 0;
+}
+
+/* -----------------------------------
+   Tutor Dashboard specifics
+----------------------------------- */
+
+.metrics-grid {
+  display: flex;
+  gap: 2rem; 
+  justify-content: center; 
+  margin-bottom: 3rem; 
+  padding: 0 1rem; 
+}
+
+.metric-card {
+  background-color: white; 
+  border-radius: 16px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  padding: 1.5rem 2rem;
+  width: 250px; 
+  transition: transform 0.2s ease;
+  text-align: left;
+}
+
+.metric-card:hover {
+  transform: translateY(-3px);
+}
+
+.metric-card h2 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: #000;
+  font-weight: normal; 
+}
+
+.metric-number {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #000; 
+  line-height: 1;
+  margin: 0 0 0.5rem 0;
+}
+
+
+.metric-detail-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 0.2rem;
+}
+
+.metric-link {
+  color: #0047ba; 
+  text-decoration: none;
+  font-weight: 500;
+  display: block; 
+  margin-top: 0.5rem; 
+}
+
+.metric-link:hover {
+  text-decoration: underline;
+}
+
+/* Styling for the date/time in the middle card */
+.metric-date {
+  font-size: 0.9rem;
+  color: #333;
+  margin: 0.2rem 0;
+}
+
+.tutor-dashboard{
+  align-items: center;
+} 

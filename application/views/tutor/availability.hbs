@@ -1,0 +1,78 @@
+{{!-- views/tutor/availability.hbs --}}
+{{!-- Tutor availability management page --}}
+{{!-- Uses tutor.hbs layout --}}
+
+<main class="profile-setup-main">
+    <div class="profile-setup-container" style="max-width: 800px; margin: 2rem auto; padding: 0 2rem;">
+        
+        <h1 class="section-title" style="margin-bottom: 2rem;">Manage Your Availability</h1>
+
+        {{#if successMessage}}
+        <div style="background: #d4edda; color: #155724; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+            {{successMessage}}
+        </div>
+        {{/if}}
+
+        <!-- Add New Availability Block -->
+        <section style="background: white; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <h2 class="tutor-section-title">Add Availability</h2>
+            
+            <form action="/tutor/availability" method="POST" style="display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 1rem; align-items: end;">
+                <div>
+                    <label>Date</label>
+                    <input type="date" name="date" required style="width:100%; padding:0.5rem; border:1px solid #ddd; border-radius:6px;" />
+                </div>
+                <div>
+                    <label>Start Time</label>
+                    <input type="time" name="startTime" required style="width:100%; padding:0.5rem; border:1px solid #ddd; border-radius:6px;" />
+                </div>
+                <div>
+                    <label>End Time</label>
+                    <input type="time" name="endTime" required style="width:100%; padding:0.5rem; border:1px solid #ddd; border-radius:6px;" />
+                </div>
+                <button type="submit" class="btn" style="background:#0047ba; color:white; padding:0.6rem 1.2rem; border:none; border-radius:8px; cursor:pointer;">
+                    Add Slot
+                </button>
+            </form>
+        </section>
+
+        <!-- Weekly Availability Overview -->
+        <section style="background: white; padding: 1.5rem; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+            <h2 class="tutor-section-title">Your Schedule</h2>
+
+            {{#if weeklyAvailability.length}}
+            <div class="weekly-schedule">
+                {{#each weeklyAvailability}}
+                <div style="margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #eee;">
+                    <h3 style="color: #0047ba; margin-bottom: 0.8rem;">{{this.dayLabel}}</h3>
+                    
+                    <div style="display: flex; flex-wrap: wrap; gap: 0.8rem;">
+                        {{#each this.slots}}
+                        <div style="background: #f0f0f5; padding: 0.6rem 1rem; border-radius: 8px; display: flex; align-items: center; gap: 0.8rem;">
+                            <span>{{this.startTime}} - {{this.endTime}}</span>
+                            <form action="/tutor/availability/delete" method="POST" style="margin:0;">
+                                <input type="hidden" name="slotID" value="{{this.slotID}}" />
+                                <button type="submit" style="background: #dc3545; color: white; border: none; padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem;">
+                                    ✕
+                                </button>
+                            </form>
+                        </div>
+                        {{/each}}
+                    </div>
+                </div>
+                {{/each}}
+            </div>
+            {{else}}
+            <p style="color: #666; text-align: center; padding: 2rem 0;">
+                No availability set yet. Add your first time slot above.
+            </p>
+            {{/if}}
+        </section>
+
+        <div style="margin-top: 2rem;">
+            <a href="/tutor/dashboard" class="btn" style="background:#0047ba; color:white; padding:0.7rem 1.5rem; border-radius:8px; text-decoration:none;">
+                Back to Dashboard
+            </a>
+        </div>
+    </div>
+</main>

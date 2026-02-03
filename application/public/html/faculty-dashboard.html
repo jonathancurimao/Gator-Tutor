@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gator Tutor - Faculty Dashboard</title>
+    <link rel="stylesheet" href="../styles/styles-home.css" />
+  </head>
+  <body>
+    <header>
+      <nav class="navbar">
+        <div class="logo">Gator Tutor</div>
+
+        <div class="nav-search">
+          <select id="category" name="category">
+            <option value="">Category...</option>
+            <option value="math">Mathematics</option>
+            <option value="cs">Computer Science</option>
+          </select>
+
+          <input
+            type="text"
+            id="searchText"
+            name="searchText"
+            placeholder="Search tutors..."
+          />
+          <button type="submit" class="btn">Search</button>
+        </div>
+
+        <nav>
+          <ul>
+            <a class="nav-links active" href="faculty-dashboard.html">Home</a>
+            <a class="nav-links" href="#">Profile</a>
+            <a class="nav-links" href="login.html">Logout</a>
+          </ul>
+        </nav>
+      </nav>
+    <p style="
+    text-align:center;
+    font-size:0.75rem;
+    color:#333;
+    background:#ffeb3b;
+    margin:0;
+    padding:0.35rem 0;
+    font-weight:500;
+  ">
+    This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+  </p>
+
+</header>
+    <main class="faculty-main">
+      <section class="faculty-dashboard">
+        <h1 class="welcome">Welcome Dr. Elaine Nguyen!</h1>
+
+        <div class="department-tag">Mathematics Department</div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <h2>Active Tutors</h2>
+            <p class="metric-number">10</p>
+          </div>
+
+          <div class="metric-card">
+            <h2>Current Sessions</h2>
+            <p class="metric-number">7</p>
+          </div>
+        </div>
+
+        <div class="analytics-section">
+          <h2 class="analytics-title">Weekly Tutoring Insights</h2>
+
+          <div class="analytics-row">
+            <div class="chart-container">
+              <h3 class="chart-title">Tutoring Sessions by Course</h3>
+
+              <img
+                src="https://placehold.co/400x250/e3ecff/0047ba?text=Sessions+by+Course+Chart"
+                alt="Bar Chart showing sessions by course"
+                class="analytics-chart-image"
+              />
+              <p class="chart-description">
+                Data represents sessions logged this semester.
+              </p>
+            </div>
+
+            <div class="topics-container">
+              <h3 class="chart-title">Top Requested Topics</h3>
+              <ul class="topic-list">
+                <li>Limits and Derivatives</li>
+                <li>Probability Basics</li>
+                <li>Matrix Operations</li>
+                <li>Integration Techniques</li>
+                <li>Discrete Mathematics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2025 San Francisco State University - Team 7</p>
+    </footer>
+  </body>
+</html>
+
+    <footer>
+      <p>© 2025 San Francisco State University - Team 7</p>
+    </footer>
+  </body>
+</html>

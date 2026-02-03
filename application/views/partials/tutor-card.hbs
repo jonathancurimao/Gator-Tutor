@@ -1,0 +1,68 @@
+{{!
+This template renders a single tutor card
+}}
+
+<style>
+    .tutor-card-link {
+    display: block;
+    transition: transform 0.2s ease;
+  }
+  
+  .tutor-card-link:hover {
+    transform: translateY(-4px);
+  }
+
+  .tutor-card {
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    background-color: #f9f9f9;
+    max-width: 500px; /* Added max-width for better layout */
+  }
+  .tutor-card .tutor-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 4px;
+    margin-bottom: 12px;
+  }
+  .tutor-card .tutor-name {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 8px 0;
+  }
+  .tutor-card .tutor-price {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #663399; /* Gator purple */
+    margin: 0 0 4px 0;
+  }
+  .tutor-card .tutor-category {
+    font-size: 0.9rem;
+    color: #555;
+    margin: 0 0 12px 0;
+  }
+  .tutor-card .tutor-description {
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.5;
+  }
+</style>
+
+<a href="/tutor/{{this.tutorID}}/profile" class="tutor-card-link" style="text-decoration:none; color:inherit;">
+<div class="tutor-card">
+
+  <img 
+    src="{{this.imageUrl}}" 
+    alt="Photo of {{this.name}}" 
+    class="tutor-image"
+    onerror="this.src='https://placehold.co/300x200/663399/FFFFFF?text=Tutor+Photo';"
+  >
+  
+  <h4 class="tutor-name">{{this.name}}</h4>
+  <p class="tutor-price">${{this.price}}/hr</p>
+  <p class="tutor-category">Course: {{this.courseCode}}</p>
+  <p class="tutor-description">{{this.description}}</p>
+</div>

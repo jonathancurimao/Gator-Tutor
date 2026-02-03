@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gator Tutor</title>
+    <link rel="stylesheet" href="../styles/styles-home.css" />
+    <link rel="stylesheet" href="../styles/nav.css" />
+    <link rel="stylesheet" href="../styles/tutor-profile.css" />
+  </head>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">Gator Tutor</div>
+
+      <div class="nav-search">
+        <select id="category" name="category">
+          <option value="">All Subjects</option>
+          <option value="math">Mathematics</option>
+          <option value="science">Science</option>
+          <option value="cs">Computer Science</option>
+        </select>
+
+        <input
+          type="text"
+          id="searchText"
+          name="searchText"
+          placeholder="Search tutors..."
+        />
+        <button type="submit" class="btn">Search</button>
+      </div>
+
+      <nav>
+        <ul>
+          <a class="nav-links" href="student-dashboard.html">Home</a>
+          <a class="nav-links" href="#">Tutors</a>
+          <a class="nav-links" href="login.html">Logout</a>
+        </ul>
+      </nav>
+    </nav>
+    <p style="
+    text-align:center;
+    font-size:0.75rem;
+    color:#333;
+    background:#ffeb3b;
+    margin:0;
+    padding:0.35rem 0;
+    font-weight:500;
+  ">
+    This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+  </p>
+
+</header>
+
+  <main class="booking-page-main">
+    <div class="booking-container">
+      <!-- LEFT COLUMN: Tutor Details -->
+      <section class="tutor-profile-details">
+        <!-- Profile Header -->
+        <div class="profile-header">
+          <div class="profile-image-placeholder"></div>
+
+          <div class="profile-meta">
+            <h1 class="tutor-name-lg">Jordan K.</h1>
+            <p class="tutor-rating-lg">5.0 <span class="star-icon">★</span></p>
+            <p class="tutor-intro-lg">
+              Senior CS major specializing in algorithms and C++ tutoring.
+            </p>
+          </div>
+        </div>
+
+        <!-- Basic Information -->
+        <div class="profile-section">
+          <h2 class="section-title">Basic Information</h2>
+          <ul>
+            <li><strong>Major:</strong> Computer Science</li>
+            <li><strong>Year:</strong> Senior</li>
+            <li><strong>Languages:</strong> English, Spanish</li>
+            <li><strong>Location:</strong> Campus Library or Zoom</li>
+          </ul>
+        </div>
+
+        <!-- Lesson Location -->
+        <div class="profile-section location-section">
+          <h2 class="section-title">Lesson Location</h2>
+          <div class="location-options">
+            <button class="location-btn online-btn">Online</button>
+            <button class="location-btn inperson-btn active">In Person</button>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="profile-section experience-section">
+          <h2 class="section-title">Experience</h2>
+          <p>
+            3+ years tutoring at the SFSU Learning Center. TA for CSC 340.
+            Strong background in algorithms, systems programming, and software
+            development.
+          </p>
+        </div>
+
+        <!-- Subjects -->
+        <div class="profile-section subjects-section">
+          <h2 class="section-title">Subjects</h2>
+          <ul>
+            <li>Algorithms (Greedy, Prim’s, Dijkstra)</li>
+            <li>Data Structures</li>
+            <li>C++ / Java programming</li>
+            <li>Python basics</li>
+            <li>Exam prep for midterms/finals</li>
+          </ul>
+        </div>
+
+        <!-- Hourly Rate -->
+        <div class="profile-section rate-section">
+          <h2 class="section-title">Hourly Rate</h2>
+          <p class="hourly-rate-value">$20/hr</p>
+        </div>
+
+        <!-- About Me -->
+        <div class="profile-section bio-section">
+          <h2 class="section-title">About Me</h2>
+          <p>
+            I'm passionate about helping students understand complex concepts
+            clearly. My tutoring focuses on breaking down problems, asking
+            guiding questions, and building strong fundamental understanding. I
+            tutor all levels — from beginners to upper-division CS.
+          </p>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Availability & Reviews -->
+      <section class="booking-tools">
+        <!-- Availability -->
+        <div class="tools-section availability-section">
+          <h2 class="section-title-lg">SET AVAILABILITY</h2>
+
+          <p class="current-month">October 23, 2025</p>
+
+          <div class="date-buttons-grid">
+            <button class="date-btn selected">23</button>
+            <button class="date-btn active">24</button>
+            <button class="date-btn active">25</button>
+            <button class="date-btn">26</button>
+            <button class="date-btn active">27</button>
+          </div>
+
+          <h3 class="time-slots-title">Time Slots</h3>
+
+          <div class="time-buttons-grid">
+            <button class="time-btn">2:45 pm</button>
+            <button class="time-btn">3:15 pm</button>
+            <button class="time-btn">4:45 pm</button>
+            <button class="time-btn">5:45 pm</button>
+            <button class="time-btn active">6:45 pm</button>
+            <button class="time-btn">7:45 pm</button>
+          </div>
+        </div>
+
+        <!-- Reviews -->
+        <div class="tools-section reviews-section">
+          <h2 class="section-title-lg">REVIEW INSIGHTS</h2>
+
+          <article class="review-placeholder">
+            <p>★★★★★ — "Explained Prim's algorithm better than the lecture!"</p>
+          </article>
+
+          <article class="review-placeholder">
+            <p>★★★★☆ — "Very patient and clear with data structures."</p>
+          </article>
+
+          <article class="review-placeholder">
+            <p>★★★★★ — "Helped me pass CSC 415. Highly recommended."</p>
+          </article>
+
+          <div class="review-lines">
+            <hr />
+            <hr />
+            <hr />
+          </div>
+        </div>
+
+        <!-- Booking Button -->
+        <div class="booking-action-bar">
+          <button class="btn book-now-btn">Book Now</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 San Francisco State University - Team 7</p>
+  </footer>
+</html>

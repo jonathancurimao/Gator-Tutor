@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gator Tutor</title>
+  <link rel="stylesheet" href="../styles/styles-home.css" />
+  <link rel="stylesheet" href="../styles/nav.css" />
+  <link rel="stylesheet" href="../styles/dashboard.css" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Gator Tutor</div>
+
+      <div class="nav-search">
+        <select id="category" name="category">
+          <option value="">All Subjects</option>
+          <option value="math">Mathematics</option>
+          <option value="science">Science</option>
+          <option value="cs">Computer Science</option>
+        </select>
+
+        <input type="text" id="searchText" name="searchText" placeholder="Search tutors..." />
+        <button type="submit" class="btn">Search</button>
+      </div>
+      <ul>
+        <a class="nav-links" href="vphomepage.html">Home</a>
+        <a class="nav-links" href="student-searching-tutor.html">Tutors</a>
+        <a class="nav-links" href="login.html">Logout</a>
+      </ul>
+    </nav>
+    <p style="
+    text-align:center;
+    font-size:0.75rem;
+    color:#333;
+    background:#ffeb3b;
+    margin:0;
+    padding:0.35rem 0;
+    font-weight:500;
+  ">
+    This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+  </p>
+
+</header>
+
+  <main>
+    <section class="dashboard">
+      <h1 class="welcome">Welcome Maya L.!</h1>
+
+      <div class="session-card">
+        <h2>Upcoming Sessions:</h2>
+        <p><strong>Tutor:</strong> Jordan K.</p>
+        <p><strong>Type:</strong> Individual</p>
+        <p><strong>Date:</strong> Oct. 22, 2025 at 3:15 PM</p>
+      </div>
+
+      <!-- Become a Tutor Button on Dashboard -->
+      <a href="student-tutor-signup.html" class="btn" style="margin-top: 2rem; background-color:#0047ba; color:white; padding:0.7rem 1.2rem; border-radius:8px;">
+        Become a Tutor!
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 San Francisco State University - Team 7</p>
+  </footer>
+</body>
+</html>

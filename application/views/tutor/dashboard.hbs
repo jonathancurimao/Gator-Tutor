@@ -1,0 +1,99 @@
+{{!-- views/tutor/dashboard.hbs --}}
+{{!-- Tutor dashboard - Shows metrics, upcoming sessions, pending requests --}}
+{{!-- Uses tutor.hbs layout --}}
+
+<main>
+    <section class="dashboard">
+        <h1 class="welcome">Welcome {{firstName}}!</h1>
+
+        {{#if successMessage}}
+        <div style="background: #28a745; color: white; padding: 1rem; margin: 1rem 0; border-radius: 8px; text-align: center;">
+            {{successMessage}}
+        </div>
+        {{/if}}
+
+        <div class="metrics-grid">
+
+            <div class="metric-card">
+                <h2>Upcoming Sessions:</h2>
+                <p class="metric-number">{{upcomingCount}}</p>
+                <a href="#" class="metric-link">More Info</a>
+            </div>
+
+            <div class="metric-card">
+                <h2>Next Session:</h2>
+                {{#if nextSession}}
+                <p class="metric-detail-title">{{nextSession.type}}</p>
+                <p class="metric-date">{{nextSession.dateTime}}</p>
+                <a href="#" class="metric-link">Students</a>
+                {{else}}
+                <p class="metric-detail-title">No upcoming sessions</p>
+                {{/if}}
+            </div>
+
+            <div class="metric-card">
+                <h2>Pending Requests:</h2>
+                <p class="metric-number">{{pendingCount}}</p>
+                {{#if pendingCount}}
+                <a href="#pending-requests" class="metric-link">Review Now</a>
+                {{else}}
+                <p style="color: #666; font-size: 0.9rem;">No pending requests</p>
+                {{/if}}
+            </div>
+
+        </div>
+
+        {{!-- Pending Requests Section --}}
+        {{#if pendingRequests.length}}
+        <div id="pending-requests" style="margin-top: 2rem; padding: 1.5rem; background: #fff3cd; border: 2px solid #ffc107; border-radius: 8px;">
+            <h2 style="margin: 0 0 1.5rem 0; color: #856404;">⏳ Pending Booking Requests</h2>
+            
+            {{#each pendingRequests}}
+            <div style="background: white; padding: 1.5rem; margin-bottom: 1rem; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+                <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 1rem;">
+                    <div style="flex: 1; min-width: 250px;">
+                        <h3 style="margin: 0 0 0.5rem 0; color: #333;">{{this.studentName}}</h3>
+                        <p style="margin: 0.25rem 0; color: #666;"><strong>Subject:</strong> {{this.courseSubject}} - {{this.courseName}}</p>
+                        <p style="margin: 0.25rem 0; color: #666;"><strong>Date & Time:</strong> {{this.displayDateTime}}</p>
+                        <p style="margin: 0.25rem 0; color: #666;"><strong>Location:</strong> 
+                            {{#if_eq this.location "online"}}
+                            <span style="background: #e3ecff; color: #0047ba; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.9rem;">Online</span>
+                            {{else}}
+                            <span style="background: #0047ba; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.9rem;">In Person</span>
+                            {{/if_eq}}
+                        </p>
+                        <p style="margin: 0.25rem 0; color: #666;"><strong>Type:</strong> {{this.sessionType}}</p>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                        <form method="POST" action="/tutor/booking/accept" style="display: inline;">
+                            <input type="hidden" name="sessionID" value="{{this.sessionID}}" />
+                            <button type="submit" class="btn" style="background-color: #28a745; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                                ✓ Accept
+                            </button>
+                        </form>
+                        <form method="POST" action="/tutor/booking/deny" style="display: inline;">
+                            <input type="hidden" name="sessionID" value="{{this.sessionID}}" />
+                            <button type="submit" class="btn" style="background-color: #dc3545; color: white; padding: 0.6rem 1.2rem; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                                ✗ Deny
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {{/each}}
+        </div>
+        {{/if}}
+
+        <div style="margin-top: 2rem; padding: 1.5rem; background: #f5f5f5; border-radius: 8px;">
+            <h3 style="margin: 0 0 1rem 0;">Quick Actions</h3>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="/tutor/profile-setup" class="btn" style="background-color: #0047ba; color: white; padding: 0.7rem 1.5rem; border-radius: 6px; text-decoration: none; display: inline-block;">
+                    Edit Profile
+                </a>
+                <a href="/tutor/availability" class="btn" style="background-color: #0047ba; color: white; padding: 0.7rem 1.5rem; border-radius: 6px; text-decoration: none; display: inline-block;">
+                    Manage Availability
+                </a>
+            </div>
+        </div>
+    </section>
+</main>

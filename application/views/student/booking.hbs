@@ -1,0 +1,185 @@
+{{!-- views/student/booking.hbs --}}
+{{!-- Student booking page - View tutor profile and book a session --}}
+{{!-- Uses student.hbs layout --}}
+
+<main class="booking-page-main">
+    <div class="booking-container">
+        <!-- LEFT COLUMN: Tutor Details -->
+        <section class="tutor-profile-details">
+            <!-- Profile Header -->
+            <div class="profile-header">
+                <div class="profile-image-placeholder">
+                    {{#if tutor.picturePath}}
+                    <img src="{{tutor.picturePath}}" alt="{{tutor.name}}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;" 
+                         onerror="this.style.display='none'" />
+                    {{/if}}
+                </div>
+
+                <div class="profile-meta">
+                    <h1 class="tutor-name-lg">{{tutor.name}}</h1>
+                    <p class="tutor-rating-lg">{{tutor.avgRating}} <span class="star-icon">★</span></p>
+                    {{#if tutor.introduction}}
+                    <p style="margin-top: 0.5rem; color: #666; font-style: italic;">{{tutor.introduction}}</p>
+                    {{/if}}
+                </div>
+            </div>
+
+            <!-- Basic Information -->
+            {{#if tutor.major}}
+            <div class="profile-section">
+                <h2 class="section-title">Basic Information</h2>
+                <p><strong>Major:</strong> {{tutor.major}}</p>
+                {{#if tutor.year}}
+                <p><strong>Year:</strong> {{tutor.year}}</p>
+                {{/if}}
+                {{#if tutor.languages}}
+                <p><strong>Languages:</strong> {{tutor.languages}}</p>
+                {{/if}}
+            </div>
+            {{/if}}
+
+            <!-- Lesson Location -->
+            {{#if tutor.offersOnline}}
+            <div class="profile-section">
+                <h2 class="section-title">Lesson Location</h2>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">Select your preferred location:</p>
+                <div class="location-options">
+                    <button type="button" class="location-btn online-btn location-select-btn" data-location="online" style="cursor: pointer; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 500; transition: all 0.2s;">
+                        Online
+                    </button>
+                    {{#if tutor.offersInPerson}}
+                    <button type="button" class="location-btn inperson-btn location-select-btn" data-location="in-person" style="cursor: pointer; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 500; transition: all 0.2s;">
+                        In Person
+                    </button>
+                    {{/if}}
+                </div>
+                <p id="locationSelected" style="margin-top: 0.75rem; color: #28a745; font-size: 0.9rem; font-weight: 500; display: none;">
+                    ✓ Location selected
+                </p>
+            </div>
+            {{else}}
+            {{#if tutor.offersInPerson}}
+            <div class="profile-section">
+                <h2 class="section-title">Lesson Location</h2>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 0.5rem;">Select your preferred location:</p>
+                <div class="location-options">
+                    <button type="button" class="location-btn inperson-btn location-select-btn" data-location="in-person" style="cursor: pointer; border: none; padding: 0.6rem 1.2rem; border-radius: 6px; font-weight: 500; transition: all 0.2s;">
+                        In Person
+                    </button>
+                </div>
+                <p id="locationSelected" style="margin-top: 0.75rem; color: #28a745; font-size: 0.9rem; font-weight: 500; display: none;">
+                    ✓ Location selected
+                </p>
+            </div>
+            {{/if}}
+            {{/if}}
+
+            <!-- Experience -->
+            {{#if tutor.experience}}
+            <div class="profile-section">
+                <h2 class="section-title">Experience</h2>
+                <p style="color: #666; line-height: 1.6;">{{tutor.experience}}</p>
+            </div>
+            {{/if}}
+
+            <!-- Subjects -->
+            <div class="profile-section subjects-section">
+                <h2 class="section-title">Subjects</h2>
+                <ul>
+                    {{#each subjects}}
+                    <li>{{this.courseSubject}} - {{this.courseName}}</li>
+                    {{/each}}
+                    {{#unless subjects.length}}
+                    <li>No subjects listed</li>
+                    {{/unless}}
+                </ul>
+            </div>
+
+            <!-- Rates -->
+            <div class="profile-section rate-section">
+                <h2 class="section-title">Session Rates</h2>
+                <div class="rates-display">
+                    <p class="hourly-rate-value">${{tutor.costPerSession}}/session</p>
+                    {{#if tutor.groupRate}}
+                    <p class="group-rate-value">Group: ${{tutor.groupRate}}/session</p>
+                    {{/if}}
+                </div>
+            </div>
+
+            <!-- About Me / Bio -->
+            {{#if tutor.bio}}
+            <div class="profile-section">
+                <h2 class="section-title">About Me</h2>
+                <p style="color: #666; line-height: 1.6;">{{tutor.bio}}</p>
+            </div>
+            {{/if}}
+        </section>
+
+        <!-- RIGHT COLUMN: Availability & Reviews -->
+        <section class="booking-tools">
+            <!-- Availability Link -->
+            <div class="tools-section availability-section">
+                <h2 class="section-title-lg">AVAILABILITY</h2>
+                <p>View available time slots and book a session.</p>
+                <a href="/tutor/{{tutor.tutorID}}/availability" class="btn" style="display:inline-block; margin-top:1rem; background:#0047ba; color:white; padding:0.6rem 1.2rem; border-radius:8px; text-decoration:none;">
+                    View Available Times
+                </a>
+                <a href="/messages/{{tutor.userID}}" class="btn" style="background:#28a745;">
+                    Message Tutor
+                </a>
+            </div>
+
+            <!-- Reviews -->
+            <div class="tools-section reviews-section">
+                <h2 class="section-title-lg">REVIEW INSIGHTS</h2>
+
+                {{#each reviews}}
+                <article class="review-placeholder">
+                    <p><strong>{{this.studentName}}</strong> - ⭐ {{this.rating}}</p>
+                    <p style="color:#666; font-size:0.9rem;">{{this.feedback}}</p>
+                </article>
+                {{/each}}
+
+                {{#unless reviews.length}}
+                <p style="color:#666;">No reviews yet.</p>
+                {{/unless}}
+
+                <div class="review-lines">
+                    <hr />
+                    <hr />
+                    <hr />
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<script>
+    // Make location buttons clickable with visual feedback (for demo purposes)
+    document.querySelectorAll('.location-select-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            // Remove active state from all buttons
+            document.querySelectorAll('.location-select-btn').forEach(b => {
+                b.style.opacity = '0.7';
+                b.style.transform = 'scale(1)';
+            });
+            
+            // Add active state to clicked button
+            this.style.opacity = '1';
+            this.style.transform = 'scale(1.05)';
+            this.style.boxShadow = '0 4px 8px rgba(0,0,0,0.2)';
+            
+            // Show confirmation message
+            const locationSelected = document.getElementById('locationSelected');
+            if (locationSelected) {
+                locationSelected.style.display = 'block';
+                setTimeout(() => {
+                    locationSelected.style.display = 'none';
+                }, 2000);
+            }
+            
+            // Log for demo purposes (can be removed)
+            console.log('Location selected:', this.dataset.location);
+        });
+    });
+</script>

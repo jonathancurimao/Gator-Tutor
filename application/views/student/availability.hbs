@@ -1,0 +1,79 @@
+{{!-- views/student/availability.hbs --}}
+{{!-- Student view of tutor's available time slots --}}
+{{!-- Uses student.hbs layout --}}
+
+<main>
+    <div class="availability-container">
+
+        <div class="tutor-header">
+            <img src="{{tutor.picturePath}}" class="tutor-photo" alt="Photo of {{tutor.name}}" 
+                 onerror="this.src='https://via.placeholder.com/160'" />
+            <div class="tutor-info">
+                <h2>{{tutor.name}}</h2>
+                <div class="rating-row">
+                    <span>⭐ {{tutor.rating}}</span>
+                </div>
+                <p>{{tutor.introduction}}</p>
+            </div>
+        </div>
+
+        <!-- Available Days Section -->
+        <div class="section-title">All Available Days</div>
+
+        <div class="calendar-grid">
+            {{#each days}}
+            <div class="day-card" data-date="{{this.dateKey}}">
+                <strong>{{this.displayDate}}</strong>
+                {{#each this.slots}}
+                <div class="timeslot" data-slot-id="{{this.id}}">
+                    {{this.startTime}}
+                </div>
+                {{/each}}
+            </div>
+            {{/each}}
+
+            {{#unless days.length}}
+            <p style="color: #666; text-align: center; grid-column: 1 / -1;">
+                No available time slots at this time.
+            </p>
+            {{/unless}}
+        </div>
+
+        <!-- Confirm Timeslot Button (Initially Hidden) -->
+        <div class="confirm-container" id="confirmBox" style="display:none;">
+            <form action="/booking/select-slot" method="POST">
+                <input type="hidden" name="tutorID" value="{{tutor.tutorID}}" />
+                <input type="hidden" name="blockID" id="selectedBlockID" value="" />
+                <button type="submit" class="confirm-btn">Confirm Timeslot</button>
+            </form>
+        </div>
+
+        <!-- Back Button -->
+        <a href="/tutor/{{tutor.tutorID}}/profile" class="back-btn">Back to Tutor Profile</a>
+
+    </div>
+</main>
+
+<script>
+    let selectedSlot = null;
+
+    // When a timeslot is clicked
+    document.querySelectorAll(".timeslot").forEach(slot => {
+        slot.addEventListener("click", () => {
+            // Remove previous selection
+            if (selectedSlot) {
+                selectedSlot.classList.remove("selected");
+            }
+
+            // Mark new selection
+            selectedSlot = slot;
+            slot.classList.add("selected");
+
+            // Set the hidden input value
+            document.getElementById("selectedBlockID").value = slot.dataset.slotId;
+
+            // Show "Confirm" button
+            document.getElementById("confirmBox").style.display = "block";
+        });
+    });
+</script>

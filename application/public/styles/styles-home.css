@@ -1,0 +1,225 @@
+
+
+
+
+
+
+/* -----------------------------------
+ main content area (shared)
+----------------------------------- */
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body{
+  display: flex;
+  flex-direction: column;
+}
+
+main{
+  flex-grow: 1;
+}
+
+
+/* -----------------------------------
+ FOOTER (Shared)
+----------------------------------- */
+footer {
+  margin-top: 0;
+  text-align: center;
+  padding: 1rem;
+  background-color: #0047ba;
+  color: white;
+  flex-shrink: 0;
+}
+
+
+
+
+/* -----------------------------------
+   student search page styles
+----------------------------------- */
+
+/* --- SEARCH BAR AND FILTERS --- */
+
+.search-content {
+  max-width: 1200px; 
+  margin: 1rem auto;
+  padding: 0 2rem;
+}
+
+.main-search-bar {
+  display: flex;
+  align-items: center;
+  width: 400px; 
+  background-color: #f0f0ff; 
+  border: 1px solid #c0c0e0;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+  padding: 0 0.5rem;
+}
+
+.large-search-input {
+  flex-grow: 1;
+  border: none;
+  background: transparent;
+  padding: 0.75rem 0.5rem;
+  font-size: 1.1rem;
+  outline: none;
+}
+
+.search-icon-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  
+}
+
+.match-count {
+  color: #0047ba; 
+  text-decoration: underline;
+  margin-bottom: 2rem;
+}
+
+/* --- FILTERS BAR --- */
+
+.filters-bar {
+  display: flex;
+  align-items: flex-start; 
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.filter-btn {
+  background-color: #d1d1f0; 
+  color: #333;
+  border: none;
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+/* --- RATING FILTER BOX --- */
+
+.rating-filter-box {
+  background-color: #f0f0ff;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  margin-left: auto;
+}
+
+.filter-label {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.2rem;
+  
+}
+
+.stars {
+  line-height: 1;
+}
+
+.star-active {
+  color: gold;
+  font-size: 1.2rem;
+}
+
+.star-inactive {
+  color: #ccc; /* Inactive stars are gray */
+  font-size: 1.2rem;
+}
+
+
+.results-grid {
+  
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); 
+  gap: 2rem;  
+}
+
+.tutor-card {
+  background-color: #FFFFFF; 
+  border-radius: 4px; 
+  padding: 1rem;
+  box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+  transition: box-shadow 0.2s ease;
+  text-align: left; 
+}
+
+.tutor-card:hover {
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15); 
+}
+
+.tutor-image-placeholder {
+  
+  background-color: #f0f0f0; 
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  aspect-ratio: 1 / 1; 
+  margin-bottom: 0.5rem;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.tutor-image-placeholder::before {
+  content: '';
+  display: block;
+  width: 80%;
+  height: 80%;
+  background-color: #bdbdbd; 
+  border-radius: 50%; 
+}
+
+.heart-icon {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  font-size: 1.5rem;
+  color: #fff; 
+  text-shadow: 0 0 3px rgba(0, 0, 0, 0.5); /
+}
+
+.tutor-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.2rem;
+}
+
+.tutor-name {
+  font-weight: bold;
+  color: #333;
+}
+
+.tutor-rating {
+  font-weight: bold;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.star-icon {
+  color: gold;
+  font-size: 1.1rem;
+}
+
+.tutor-intro {
+  font-size: 0.9rem;
+  color: #666;
+  margin: 0;
+}
+
+
+
+
+

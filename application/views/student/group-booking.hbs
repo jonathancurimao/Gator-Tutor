@@ -1,0 +1,97 @@
+{{!-- views/student/group-booking.hbs --}}
+{{!-- Student group booking confirmation page --}}
+{{!-- Uses student.hbs layout --}}
+
+<main class="confirmation-page-main">
+    <div class="confirmation-modal-overlay">
+        <div class="confirmation-modal">
+            <h2 class="modal-title">Confirm Booking</h2>
+
+            <form id="bookingForm" method="POST" action="/booking/confirm">
+                <div class="modal-detail-row">
+                    <span class="detail-label">Subject:</span>
+                    <span class="detail-value">{{booking.subject}}</span>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">Time:</span>
+                    <span class="detail-value">{{booking.dateTime}}</span>
+                </div>
+                <div class="modal-detail-row">
+                    <span class="detail-label">Lesson Location:</span>
+                    <span class="detail-value">
+                        {{#if locationOptions.offersOnline}}
+                        {{#if locationOptions.offersInPerson}}
+                        Online or In Person (to be confirmed with tutor)
+                        {{else}}
+                        Online
+                        {{/if}}
+                        {{else}}
+                        {{#if locationOptions.offersInPerson}}
+                        In Person
+                        {{else}}
+                        To be confirmed with tutor
+                        {{/if}}
+                        {{/if}}
+                    </span>
+                </div>
+
+                <div class="modal-invite-team">
+                    <p class="invite-label">Invite your team:</p>
+                    <div class="invite-input-group">
+                        <input type="email" id="inviteEmail" placeholder="teammate@sfsu.edu" class="invite-email-input" />
+                        <button type="button" class="invite-btn" id="inviteBtn">Invite</button>
+                    </div>
+                    <p class="group-members-count">Group Members: <span id="memberCount">{{booking.memberCount}}</span></p>
+                    <div id="groupMembersList" style="display:none;"></div>
+                </div>
+
+                <div class="modal-total-section">
+                    <span class="total-label">Total:</span>
+                    <span class="total-amount">{{booking.total}}</span>
+                </div>
+
+                <button type="submit" class="btn confirm-booking-btn" id="confirmBookingBtn">Confirm</button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<!-- Popup for "Booking Confirmed!" -->
+<div class="confirmed-overlay" id="confirmedPopup" style="display:none;">
+    <div class="confirmed-box">
+        <h2>Booking Confirmed!</h2>
+        <a href="/student/dashboard" class="back-btn">Back to Dashboard</a>
+    </div>
+</div>
+
+<script>
+    let groupMembers = []; // Array to store invited member IDs/emails
+    
+    // Handle invite button click
+    document.getElementById('inviteBtn').addEventListener('click', function() {
+        const email = document.getElementById('inviteEmail').value.trim();
+        if (email && !groupMembers.includes(email)) {
+            groupMembers.push(email);
+            document.getElementById('inviteEmail').value = '';
+            document.getElementById('memberCount').textContent = parseInt(document.getElementById('memberCount').textContent) + 1;
+            
+            // Add to hidden list (for form submission)
+            const hiddenInput = document.createElement('input');
+            hiddenInput.type = 'hidden';
+            hiddenInput.name = 'groupMembers[]';
+            hiddenInput.value = email;
+            document.getElementById('groupMembersList').appendChild(hiddenInput);
+        }
+    });
+
+    // Handle form submission
+    document.getElementById('bookingForm').addEventListener('submit', function(e) {
+        // Show loading state
+        const btn = document.getElementById('confirmBookingBtn');
+        btn.disabled = true;
+        btn.textContent = 'Processing...';
+        
+        // Let the form submit normally - the server will redirect on success
+        // If there's an error, the form won't submit and we can handle it
+    });
+</script>

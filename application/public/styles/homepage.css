@@ -1,0 +1,112 @@
+/*
+ * STYLES FOR THE HOMEPAGE AND SEARCH RESULTS
+ * Extracted from vphomepage.hbs during architecture cleanup
+ */
+
+/* Centers the "Welcome Student!" and "Search Results" sections */
+.welcome-box,
+.results-box {
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+  text-align: center;
+}
+
+/* Welcome page button styles */
+.welcome-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.welcome-box .btn {
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  display: inline-block;
+  text-align: center;
+  min-width: 140px;
+}
+
+.welcome-box .btn-primary {
+  background-color: #0047ba;
+  color: white;
+  box-shadow: 0 2px 6px rgba(0, 71, 186, 0.2);
+}
+
+.welcome-box .btn-primary:hover {
+  background-color: #003b9a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 71, 186, 0.3);
+}
+
+.welcome-box .btn-secondary {
+  background-color: #e3ecff;
+  color: #0047ba;
+  border: 2px solid #0047ba;
+}
+
+.welcome-box .btn-secondary:hover {
+  background-color: #d0d9ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 71, 186, 0.2);
+}
+
+.welcome-box .btn-outline {
+  background-color: #ffffff;
+  color: #0047ba;
+  border: 2px solid #0047ba;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-box .btn-outline:hover {
+  background-color: #f0f7ff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 71, 186, 0.2);
+  border-color: #003b9a;
+}
+
+.results-box h2 {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.results-box .item-count {
+  font-size: 1.1rem;
+  color: #555;
+  margin-bottom: 2rem;
+}
+
+/* CSS Grid for tutor results */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  text-align: left;
+}
+
+/* Responsive: 2 columns on tablet, 1 on mobile */
+@media (max-width: 768px) {
+  .results-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Card layout adjustments */
+.tutor-card {
+  max-width: 100% !important;
+}
+

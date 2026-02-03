@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tutor Info - Gator Tutor</title>
+  <link rel="stylesheet" href="../styles/styles-home.css" />
+  <link rel="stylesheet" href="../styles/nav.css" />
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Gator Tutor</div>
+
+      <div class="nav-search">
+        <select id="category" name="category">
+          <option value="">All Subjects</option>
+          <option value="math">Mathematics</option>
+          <option value="science">Science</option>
+          <option value="cs">Computer Science</option>
+        </select>
+
+        <input type="text" id="searchText" name="searchText" placeholder="Search tutors..." />
+        <button type="submit" class="btn">Search</button>
+      </div>
+
+      <ul>
+        <a class="nav-links" href="vphomepage.html">Home</a>
+        <a class="nav-links" href="student-searching-tutor.html">Tutors</a>
+        <a class="nav-links" href="login.html">Logout</a>
+      </ul>
+    </nav>
+
+    <p style="
+      text-align:center;
+      font-size:0.75rem;
+      color:#333;
+      background:#ffeb3b;
+      margin:0;
+      padding:0.35rem 0;
+      font-weight:500;
+    ">
+      This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+    </p>
+  </header>
+
+  <main>
+    <div class="login-popup">
+      <h2>TUTOR REQUIREMENTS</h2>
+      <p class="signin-text">Before applying, please review the following:</p>
+
+      <ul style="line-height:1.8; margin-left:1rem;">
+        <li>Must have valid SFSU credentials (SFSU email).</li>
+        <li>Must be available for at least <strong>5–10 hours per week.</strong></li>
+        <li>Must have taken at least **one course** in every subject you wish to tutor.</li>
+      </ul>
+
+      <a 
+        href="tutor-signup.html"
+        class="btn next-btn"
+        style="
+          display:block;
+          text-align:center;
+          margin-top:1.5rem;
+        "
+      >
+        Back to Tutor Application
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 San Francisco State University - Team 7</p>
+  </footer>
+
+</body>
+</html>

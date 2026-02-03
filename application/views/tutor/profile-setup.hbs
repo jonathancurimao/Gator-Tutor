@@ -1,0 +1,143 @@
+{{!-- views/tutor/profile-setup.hbs --}}
+{{!-- Tutor profile setup/edit page --}}
+{{!-- Uses tutor.hbs layout --}}
+
+<main class="profile-setup-main">
+    <div class="profile-setup-container">
+        {{!-- Success/Error Messages --}}
+        {{#if successMessage}}
+        <div class="success-notification">
+            <span class="success-icon">✓</span>
+            <span class="success-message">{{successMessage}}</span>
+        </div>
+        {{/if}}
+        {{#if errorMessage}}
+        <div class="error-notification">
+            <span class="error-icon">✕</span>
+            <span class="error-message">{{errorMessage}}</span>
+        </div>
+        {{/if}}
+
+        <form action="/tutor/profile-setup" method="POST" class="profile-setup-form">
+            <section class="tutor-form-left">
+                <div class="tutor-profile-header">
+                    <div class="profile-image-placeholder">
+                        <img src="{{tutor.picturePath}}" alt="Profile" style="width: 120px; height: 120px; border-radius: 8px; object-fit: cover;" />
+                        <input type="text" name="picturePath" placeholder="Profile Picture URL" value="{{tutor.picturePath}}" style="margin-top: 0.5rem; width: 100%;" />
+                    </div>
+
+                    <div class="profile-meta">
+                        <input type="text" class="input-large" placeholder="Your Name (e.g., Jordan K.)" value="{{tutor.name}}" disabled style="background: #f5f5f5;" />
+                        <p style="font-size: 0.85rem; color: #666; margin: 0.5rem 0;">Name is set from your account</p>
+                        <textarea name="introduction" class="textarea-small" placeholder="Short introduction (1–2 sentences)...">{{tutor.introduction}}</textarea>
+                    </div>
+                </div>
+
+            <div class="tutor-form-section">
+                <h2 class="tutor-section-title">Basic Information</h2>
+
+                <label>Major</label>
+                <input type="text" name="major" placeholder="Your major..." value="{{tutor.major}}" />
+
+                <label>Year</label>
+                <select name="year">
+                    <option value="">Select year...</option>
+                    <option value="Freshman" {{#if_eq tutor.year "Freshman"}}selected{{/if_eq}}>Freshman</option>
+                    <option value="Sophomore" {{#if_eq tutor.year "Sophomore"}}selected{{/if_eq}}>Sophomore</option>
+                    <option value="Junior" {{#if_eq tutor.year "Junior"}}selected{{/if_eq}}>Junior</option>
+                    <option value="Senior" {{#if_eq tutor.year "Senior"}}selected{{/if_eq}}>Senior</option>
+                    <option value="Graduate Student" {{#if_eq tutor.year "Graduate Student"}}selected{{/if_eq}}>Graduate Student</option>
+                </select>
+
+                <label>Languages</label>
+                <input type="text" name="languages" placeholder="English, Spanish, etc." value="{{tutor.languages}}" />
+            </div>
+
+            <div class="tutor-form-section location-section">
+                <h2 class="tutor-section-title">Lesson Location</h2>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Select your preferred lesson delivery methods</p>
+
+                <label><input type="checkbox" name="offersOnline" id="offersOnline" {{#if tutor.offersOnline}}checked{{/if}} /> Online</label>
+                <label><input type="checkbox" name="offersInPerson" id="offersInPerson" {{#if tutor.offersInPerson}}checked{{/if}} /> In Person</label>
+            </div>
+
+            <div class="tutor-form-section">
+                <h2 class="tutor-section-title">Experience</h2>
+                <textarea name="experience" class="textarea-large" placeholder="Describe your tutoring experience...">{{tutor.experience}}</textarea>
+            </div>
+
+            <div class="tutor-form-section">
+                <h2 class="tutor-section-title">Subjects</h2>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 1rem;">Select the subjects you can tutor:</p>
+                <div style="max-height: 300px; overflow-y: auto; border: 1px solid #ddd; padding: 1rem; border-radius: 8px;">
+                    {{#each courses}}
+                    <label style="display: block; margin-bottom: 0.5rem;">
+                        <input 
+                            type="checkbox" 
+                            name="courseIDs" 
+                            value="{{this.courseID}}"
+                            {{#if (contains ../currentCourseIDs this.courseID)}}checked{{/if}}
+                        />
+                        {{this.courseSubject}} - {{this.courseName}}
+                    </label>
+                    {{/each}}
+                </div>
+            </div>
+
+            <div class="tutor-form-section rate-group">
+                <h2 class="tutor-section-title">Rates</h2>
+
+                <label>Hourly Rate ($) *</label>
+                <input type="number" name="costPerSession" min="0" step="0.01" placeholder="20" value="{{tutor.costPerSession}}" required />
+
+                <label>Group Rate ($) <small style="color: #666;">(optional)</small></label>
+                <input type="number" name="groupRate" min="0" step="0.01" placeholder="30" value="{{tutor.groupRate}}" />
+            </div>
+
+            <div class="tutor-form-section bio-section">
+                <h2 class="tutor-section-title">About Me</h2>
+                <textarea name="bio" class="textarea-large" placeholder="Write a detailed description about yourself...">{{tutor.bio}}</textarea>
+            </div>
+        </section>
+
+        <section class="tutor-form-right">
+            <div class="tools-section availability-section">
+                <h2 class="profile-title-lg">WEEKLY AVAILABILITY</h2>
+                <p class="form-description">Manage your weekly availability schedule.</p>
+                <a href="/tutor/availability" class="btn" style="background-color: #0047ba; color: white; padding: 0.7rem 1.5rem; border-radius: 6px; text-decoration: none; display: inline-block; margin-top: 1rem;">
+                    Manage Availability
+                </a>
+            </div>
+
+            <div class="tools-section reviews-section">
+                <h2 class="profile-title-lg">REVIEWS</h2>
+                <p class="form-description" style="color: #666; font-size: 0.9rem;">
+                    Reviews are written by students after tutoring sessions. You cannot add reviews yourself.
+                </p>
+            </div>
+
+            <div class="save-profile-wrapper">
+                <button type="submit" class="btn book-now-btn" style="width: 100%; padding: 1rem; font-size: 1.1rem; font-weight: bold;">
+                    Save Profile
+                </button>
+            </div>
+        </section>
+        </form>
+    </div>
+</main>
+
+<script>
+    // Auto-hide success/error notifications after 5 seconds
+    document.addEventListener('DOMContentLoaded', function() {
+        const notifications = document.querySelectorAll('.success-notification, .error-notification');
+        notifications.forEach(notification => {
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => {
+                    notification.style.display = 'none';
+                }, 300);
+            }, 5000);
+        });
+    });
+</script>
+

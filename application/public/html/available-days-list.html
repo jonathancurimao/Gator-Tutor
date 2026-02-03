@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Available Days - Gator Tutor</title>
+  <link rel="stylesheet" href="../styles/styles-home.css" />
+  <link rel="stylesheet" href="../styles/nav.css" />
+  <link rel="stylesheet" href="../styles/booking-details.css" />
+
+  <style>
+    .selected {
+      background-color: #d1e3ff !important;
+      border-color: #0047ba !important;
+      font-weight: bold;
+    }
+
+    .confirm-container {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .confirm-btn {
+      background-color: #0047ba;
+      color: white;
+      padding: 0.7rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-block;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav class="navbar">
+      <div class="logo">Gator Tutor</div>
+
+      <div class="nav-search">
+        <select id="category">
+          <option value="">All Subjects</option>
+          <option value="math">Mathematics</option>
+          <option value="science">Science</option>
+          <option value="cs">Computer Science</option>
+        </select>
+
+        <input type="text" id="searchText" placeholder="Search tutors..." />
+        <button class="btn">Search</button>
+      </div>
+
+      <ul>
+        <a class="nav-links" href="student-dashboard.html">Home</a>
+        <a class="nav-links" href="#">Tutors</a>
+        <a class="nav-links" href="login.html">Logout</a>
+      </ul>
+    </nav>
+
+    <p style="
+      text-align:center;
+      font-size:0.75rem;
+      color:#333;
+      background:#ffeb3b;
+      margin:0;
+      padding:0.35rem 0;
+      font-weight:500;
+    ">
+      This is not a real website. This is a class project for CSC 648 Software Engineering at San Francisco State University.
+    </p>
+  </header>
+
+  <main>
+    <div class="availability-container">
+
+      <div class="tutor-header">
+        <img src="https://via.placeholder.com/160" class="tutor-photo" alt="Tutor Photo" />
+        <div class="tutor-info">
+          <h2>Jordan K.</h2>
+          <div class="rating-row"><span>⭐ 5.0</span></div>
+          <p>Short tutor introduction goes here...</p>
+        </div>
+      </div>
+
+      <!-- Available Days Section -->
+      <div class="section-title">All Available Days</div>
+
+      <div class="calendar-grid">
+
+        <div class="day-card">
+          <strong>October 22</strong>
+          <div class="timeslot">2:45 PM</div>
+          <div class="timeslot">3:15 PM</div>
+          <div class="timeslot">4:45 PM</div>
+        </div>
+
+        <div class="day-card">
+          <strong>October 23</strong>
+          <div class="timeslot">1:15 PM</div>
+          <div class="timeslot">2:30 PM</div>
+        </div>
+
+        <div class="day-card">
+          <strong>October 24</strong>
+          <div class="timeslot">11:00 AM</div>
+          <div class="timeslot">12:15 PM</div>
+          <div class="timeslot">6:45 PM</div>
+        </div>
+
+        <div class="day-card">
+          <strong>October 25</strong>
+          <div class="timeslot">7:45 PM</div>
+        </div>
+      </div>
+
+      <!-- Confirm Timeslot Button (Initially Hidden) -->
+      <div class="confirm-container" id="confirmBox" style="display:none;">
+        <button class="confirm-btn" onclick="confirmTimeslot()">Confirm Timeslot</button>
+      </div>
+
+      <!-- Back Button -->
+      <a href="tutor-profile.html" class="back-btn">Back to Tutor Profile</a>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 San Francisco State University - Team 7</p>
+  </footer>
+
+  <script>
+    let selectedSlot = null;
+
+    // When a timeslot is clicked
+    document.querySelectorAll(".timeslot").forEach(slot => {
+      slot.addEventListener("click", () => {
+        
+        // Remove previous selection
+        if (selectedSlot) {
+          selectedSlot.classList.remove("selected");
+        }
+
+        // Mark new selection
+        selectedSlot = slot;
+        slot.classList.add("selected");
+
+        // Show "Confirm" button
+        document.getElementById("confirmBox").style.display = "block";
+      });
+    });
+
+    // Confirm action
+    function confirmTimeslot() {
+      alert("Timeslot Confirmed!\n\nYou selected: " + selectedSlot.textContent);
+    }
+  </script>
+
+</body>
+</html>

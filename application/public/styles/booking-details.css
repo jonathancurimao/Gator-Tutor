@@ -1,0 +1,813 @@
+/* -----------------------------------
+   Student-Booking-Tutor
+----------------------------------- */
+
+.booking-page-main {
+    min-height: calc(100vh - 200px);
+    padding: 2rem 0;
+}
+
+.booking-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    gap: 3rem;
+    padding: 0 2rem;
+    align-items: flex-start;
+}
+
+.tutor-profile-details {
+    flex: 1.2;
+    min-width: 400px;
+}
+
+.booking-tools {
+    flex: 0.9;
+    min-width: 300px;
+    position: sticky;
+    top: 2rem;
+}
+
+/* Profile Header */
+.profile-header {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid #e3ecff;
+}
+
+.profile-image-placeholder {
+    width: 140px;
+    height: 140px;
+    min-width: 140px;
+    background-color: #e0e0e0;
+    border-radius: 50%;
+    border: 3px solid #d0d0d0;
+    flex-shrink: 0;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.profile-meta {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.tutor-name-lg {
+    font-size: 2.2rem;
+    color: #0047ba;
+    margin: 0;
+    font-weight: 700;
+}
+
+.tutor-rating-lg {
+    font-size: 1.2rem;
+    color: #333;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.star-icon {
+    color: #ffc107;
+    font-size: 1.3rem;
+}
+
+.tutor-intro-lg {
+    font-size: 1.3rem;
+    color: #0047ba;
+    font-weight: 600;
+    margin: 0.3rem 0;
+}
+
+/* --- BOOKING TOOLS (Right Side) --- */
+
+.tools-section {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+}
+
+.availability-section {
+    background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+    border: 2px solid #dce6f8;
+}
+
+.reviews-section {
+    background: #ffffff;
+}
+
+.section-title-lg {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #0047ba;
+    margin: 0 0 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.tools-section p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.tools-section .btn {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    margin-right: 0.5rem;
+    margin-top: 0.5rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.tools-section .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.tools-section .btn[style*="background:#0047ba"] {
+    background-color: #0047ba !important;
+    color: white !important;
+}
+
+.tools-section .btn[style*="background:#28a745"] {
+    background-color: #28a745 !important;
+    color: white !important;
+}
+
+.current-month {
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+}
+
+
+.date-buttons-grid {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.date-btn {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 1px solid #ccc;
+    background-color: #f8f8f8;
+    color: #333;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.date-btn.active {
+    background-color: #70b33a; 
+    color: white;
+    border-color: #70b33a;
+}
+.date-btn.selected {
+    background-color: darkgreen; 
+    color: white;
+    border-color: darkgreen;
+}
+
+/* Time Slots Grid */
+.time-slots-title {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.time-buttons-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 2.5rem;
+}
+
+.time-btn {
+    border: 1px solid #ccc;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.time-btn.active {
+    background-color: #e3ecff; 
+    border-color: #0047ba;
+    color: #0047ba;
+    font-weight: 600;
+}
+
+/* Review Section */
+.review-placeholder {
+    background: white;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    border-left: 3px solid #0047ba;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.review-placeholder p {
+    margin: 0.3rem 0;
+}
+
+.review-placeholder strong {
+    color: #0047ba;
+    font-size: 1rem;
+}
+
+.review-lines hr {
+    border: none;
+    border-top: 1px solid #e0e0e0;
+    margin: 0.8rem 0;
+    width: 100%;
+}
+
+/* Profile Sections Enhancement */
+.profile-section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    border: 1px solid #e0e0e0;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.profile-section .section-title {
+    color: #0047ba;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #e3ecff;
+}
+
+.profile-section p {
+    color: #555;
+    line-height: 1.6;
+    margin: 0.5rem 0;
+}
+
+.profile-section strong {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Subjects List */
+.subjects-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+}
+
+.subjects-section li {
+    padding: 0.7rem 0.5rem;
+    color: #555;
+    border-bottom: 1px solid #f0f0f0;
+    line-height: 1.6;
+    transition: background 0.2s;
+}
+
+.subjects-section li:hover {
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.subjects-section li:last-child {
+    border-bottom: none;
+}
+
+.subjects-section li::before {
+    content: "✓ ";
+    color: #0047ba;
+    font-weight: bold;
+    margin-right: 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* Location Buttons Enhancement */
+.location-options {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.location-btn {
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.location-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.location-btn.online-btn.active,
+.location-btn.inperson-btn.active {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 71, 186, 0.3);
+}
+
+.booking-action-bar {
+    display: flex;
+    justify-content: flex-end; 
+    margin-top: 2rem; 
+    padding-right: 2rem; 
+}
+
+/* -----------------------------------
+   Student-finalizing booking styles
+----------------------------------- */
+.confirmation-page-main {
+    
+    flex-grow: 1;
+    display: flex; /* Use flex to center the modal */
+    justify-content: center;
+    align-items: center;
+    position: relative; /* Needed for any absolute positioning inside */
+    background-color: #f0f0ff; /* Simulate blurred background with a light purple tint */
+    padding: 2rem;
+}
+
+.confirmation-modal-overlay {
+    
+    position: absolute; /* positioned over the 'blurred' background */
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.confirmation-modal {
+    background-color: #ffffff; /* White background for the modal */
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    padding: 2.5rem 3rem;
+    width: 450px; /* Fixed width for the modal */
+    text-align: left;
+    position: relative;
+    z-index: 1000; /* Ensure it's above other content */
+}
+
+.modal-title {
+    font-size: 1.8rem;
+    color: #0047ba;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.modal-detail-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.detail-label {
+    font-weight: 600;
+    color: #555;
+}
+
+.modal-invite-team {
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    background-color: #f0f0ff; /* Light purple background for invite box */
+    border-radius: 8px;
+    padding: 1.5rem;
+}
+
+.invite-label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.8rem;
+    font-size: 1.1rem;
+}
+
+.invite-input-group {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.invite-email-input {
+    flex-grow: 1;
+    border: 1px solid #c0c0e0;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    outline: none;
+}
+
+.invite-btn {
+    background-color: #70b33a; /* Green for 'Invited!' */
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.6rem 1.2rem;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+
+.invite-btn.invited-status {
+    opacity: 0.9; /* Slightly faded green */
+    cursor: default;
+}
+
+
+.group-members-count {
+    font-size: 0.95rem;
+    color: #666;
+    text-align: right;
+    margin-top: 0.5rem;
+}
+
+.modal-total-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-top: 2.5rem;
+    margin-bottom: 2.5rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+}
+
+.total-label {
+    color: #555;
+}
+
+.total-amount {
+    color: #0047ba; /* Blue for the total amount */
+    font-size: 2rem;
+}
+
+.confirm-booking-btn {
+    background-color: #0047ba; /* Main blue button */
+    color: white;
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.2rem;
+    width: 100%; /* Full width button */
+    transition: background-color 0.2s;
+}
+
+.confirm-booking-btn:hover {
+    background-color: #003b9a;
+}
+
+.dashboard-button {
+  display: block;
+  margin: 0 auto;
+  margin-top: 2rem; 
+  background-color:#0047ba; 
+  color:white; 
+  padding:0.7rem 1.2rem; 
+  border-radius:8px;
+  align-items: center;
+}
+
+/* -----------------------------------
+   Student Availability Page Styles
+----------------------------------- */
+
+/* Page layout */
+.availability-container {
+  max-width: 1000px;
+  margin: 2.5rem auto;
+  padding: 0 2rem;
+}
+
+/* Tutor header section */
+.tutor-header {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 2px solid #dce6f8;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom: 3rem;
+}
+
+.tutor-photo {
+  width: 160px;
+  height: 160px;
+  min-width: 160px;
+  background: #d7d7d7;
+  border-radius: 12px;
+  border: 2px solid #cfcfcf;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.tutor-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.tutor-info h2 {
+  font-size: 1.9rem;
+  color: #0047ba;
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+}
+
+.rating-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.8rem;
+}
+
+.rating-row span {
+  font-size: 1.15rem;
+  color: #333;
+  font-weight: 600;
+}
+
+.tutor-info p {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Section Title */
+.availability-container .section-title {
+  font-size: 1.8rem;
+  color: #0047ba;
+  margin: 0 0 1.5rem 0;
+  font-weight: 700;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e3ecff;
+}
+
+/* Calendar grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.day-card {
+  background: #f8f9fa;
+  border-radius: 14px;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  box-sizing: border-box;
+}
+
+.day-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+  border-color: #dce6f8;
+}
+
+.day-card strong {
+  font-size: 1.1rem;
+  color: #222;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.day-card .timeslot {
+  margin: 0.5rem 0;
+  width: 100%;
+  display: block;
+  box-sizing: border-box;
+}
+
+.timeslot {
+  background: white;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  color: #0047ba;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: 2px solid #cfe0ff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+.timeslot:hover {
+  background-color: #e3ecff;
+  border-color: #0047ba;
+  box-shadow: 0 2px 6px rgba(0, 71, 186, 0.2);
+}
+
+.timeslot.selected {
+  background-color: #0047ba !important;
+  color: white !important;
+  border-color: #0047ba !important;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 71, 186, 0.3);
+}
+
+/* Empty state */
+.calendar-grid p {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: #666;
+  font-size: 1.1rem;
+  padding: 3rem 1rem;
+  background: #f8f9fa;
+  border-radius: 12px;
+  border: 2px dashed #d0d0d0;
+}
+
+/* Confirm Timeslot Container */
+.confirm-container {
+  text-align: center;
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  background: #f0f7ff;
+  border-radius: 12px;
+  border: 2px solid #dce6f8;
+}
+
+.confirm-btn {
+  background-color: #0047ba;
+  color: white;
+  padding: 0.85rem 2rem;
+  border-radius: 10px;
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+  border: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 8px rgba(0, 71, 186, 0.2);
+}
+
+.confirm-btn:hover {
+  background-color: #003b9a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 71, 186, 0.3);
+}
+
+.confirm-btn:active {
+  transform: translateY(0);
+}
+
+/* Back button */
+.availability-container .back-btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  background: #6c757d;
+  color: white;
+  padding: 0.7rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.availability-container .back-btn:hover {
+  background: #5a6268;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .availability-container {
+    padding: 0 1rem;
+    margin: 1.5rem auto;
+  }
+
+  .tutor-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .tutor-photo {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+  }
+
+  .tutor-info h2 {
+    font-size: 1.5rem;
+  }
+
+  .calendar-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+  }
+
+  .availability-container .section-title {
+    font-size: 1.5rem;
+  }
+
+  /* Booking page responsive */
+  .booking-container {
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0 1rem;
+  }
+
+  .booking-tools {
+    position: static;
+    width: 100%;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.5rem;
+  }
+
+  .profile-image-placeholder {
+    width: 120px;
+    height: 120px;
+    min-width: 120px;
+  }
+
+  .tutor-name-lg {
+    font-size: 1.8rem;
+  }
+
+  .tools-section {
+    margin-bottom: 1.5rem;
+  }
+}
+
+    /* Group Booking */
+      .confirmed-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+
+      .confirmed-box {
+        background: white;
+        padding: 2rem 2.5rem;
+        border-radius: 10px;
+        text-align: center;
+        width: 320px;
+        border: 2px solid #0047ba;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      }
+
+      .confirmed-box h2 {
+        color: #0047ba;
+        margin-bottom: 1rem;
+      }
+
+      .back-btn {
+        display: inline-block;
+        background: #0047ba;
+        color: white;
+        padding: 0.6rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 1.2rem;
+      }
+
+      .back-btn:hover {
+        opacity: 0.9;
+      }

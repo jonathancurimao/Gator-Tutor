@@ -1,0 +1,35 @@
+{{!-- views/student/submit-review.hbs --}}
+{{!-- Student submitting a review for a tutor after a session --}}
+{{!-- Uses student.hbs layout --}}
+
+<main>
+    <div class="login-popup" style="max-width: 500px;">
+        <h2>RATE YOUR SESSION</h2>
+        <p class="signin-text">How was your session with {{tutorName}}?</p>
+
+        <form class="login-form" action="/review/submit" method="POST">
+            <input type="hidden" name="tutorID" value="{{tutorID}}" />
+            <input type="hidden" name="sessionID" value="{{sessionID}}" />
+
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating" required style="padding: 0.6rem; border-radius: 6px; border: 1px solid #ddd; margin-bottom: 1rem;">
+                <option value="">Select a rating...</option>
+                <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                <option value="4">⭐⭐⭐⭐ (4 - Great)</option>
+                <option value="3">⭐⭐⭐ (3 - Good)</option>
+                <option value="2">⭐⭐ (2 - Fair)</option>
+                <option value="1">⭐ (1 - Poor)</option>
+            </select>
+
+            <label for="feedback">Your Feedback</label>
+            <textarea id="feedback" name="feedback" rows="4" placeholder="Tell us about your experience..." 
+                      style="width:100%; padding:0.8rem; border:1px solid #ddd; border-radius:8px; resize:vertical;"></textarea>
+
+            <button type="submit" class="btn next-btn" style="margin-top: 1rem;">Submit Review</button>
+
+            <a href="/student/dashboard" style="display:block; text-align:center; margin-top:1rem; color:#666;">
+                Skip for now
+            </a>
+        </form>
+    </div>
+</main>

@@ -1,0 +1,31 @@
+{{!-- partials/nav-student.hbs --}}
+{{!-- Student navbar - Has search bar for finding tutors --}}
+
+<nav class="navbar">
+    <div class="logo">Gator Tutor</div>
+
+    <div class="nav-search">
+        <form action="/search" method="GET" style="display:flex; gap:5px;">
+            <select id="category" name="category">
+                <option value="" {{#if_eq searchParams.category ""}}selected{{/if_eq}}>All Subjects</option>
+                <option value="MTH" {{#if_eq searchParams.category "MTH"}}selected{{/if_eq}}>Mathematics</option>
+                <option value="SCI" {{#if_eq searchParams.category "SCI"}}selected{{/if_eq}}>Science</option>
+                <option value="CSC" {{#if_eq searchParams.category "CSC"}}selected{{/if_eq}}>Computer Science</option>
+            </select>
+            <input type="text" id="searchText" name="text" placeholder="Search tutors..." value="{{searchParams.text}}" />
+            <button type="submit" class="btn">Search</button>
+        </form>
+    </div>
+
+    <ul>
+        <a class="nav-links" href="/student/dashboard">Home</a>
+        {{#if isTutor}}
+        <a class="nav-links" href="/tutor/dashboard">Tutor Dashboard</a>
+        {{/if}}
+        <a class="nav-links" href="/logout">Logout</a>
+    </ul>
+</nav>
+
+<p class="disclaimer-banner">
+    SFSU Software Engineering Project CSC 648-848, Fall 2025. For Demonstration Only
+</p>

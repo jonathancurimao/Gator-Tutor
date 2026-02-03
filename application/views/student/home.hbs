@@ -1,0 +1,39 @@
+{{!-- views/student/home.hbs --}}
+{{!-- Student homepage - Shows welcome message or search results --}}
+{{!-- Uses student.hbs layout which includes search bar in navbar --}}
+
+<main>
+    {{#if searchParams.text}}
+        {{!-- A Search has been attempted --}}
+        
+        {{#if results.length}}
+            {{!-- Results were found --}}
+            <section class="results-box">
+                <h2 class="results-title">Search Results</h2>
+                <p class="item-count">Found: {{results.length}} tutors.</p>
+                <div class="results-grid">
+                    {{#each results}}
+                        {{> tutor-card this}}
+                    {{/each}}
+                </div>
+            </section>
+        {{else}}
+            {{!-- No Results were found --}}
+            <section class="results-box">
+                <h2 class="results-title">No Tutors Found</h2>
+                <p class="item-count">Try broadening your search criteria.</p>
+            </section>
+        {{/if}}
+    {{else}}
+        {{!-- No search done (Initial load) --}}
+        <section class="welcome-box"> 
+            <h1>Welcome Student!</h1>
+            <p style="color: #666; margin-top: 1rem;">Use the search bar above to find a tutor.</p>
+            <div style="margin-top: 2rem;">
+                <a href="/student/dashboard" class="btn" style="background-color:#0047ba; color:white; padding:0.7rem 1.2rem; border-radius:8px; text-decoration:none;">
+                    View Dashboard
+                </a>
+            </div>
+        </section>
+    {{/if}}
+</main>
